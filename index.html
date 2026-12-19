@@ -43,7 +43,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(8, 8, 10, 0.88);
+      background: rgba(8, 8, 10, 0.9);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
@@ -53,7 +53,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      min-height: 74px;
+      min-height: 88px;
     }
 
     .brand {
@@ -63,10 +63,10 @@
     }
 
     .brand img {
-      height: 50px;
+      height: 64px;
       width: auto;
       object-fit: contain;
-      border-radius: 6px;
+      border-radius: 8px;
       display: block;
     }
 
@@ -125,6 +125,15 @@
       position: relative;
       z-index: 1;
       max-width: 760px;
+    }
+
+    .hero-logo {
+      height: 76px;
+      width: auto;
+      object-fit: contain;
+      border-radius: 10px;
+      margin-bottom: 18px;
+      display: block;
     }
 
     .badge {
@@ -206,10 +215,15 @@
     }
 
     .plesy-box {
-      background: linear-gradient(135deg, rgba(123, 22, 40, 0.26), rgba(124, 58, 237, 0.14));
+      background: linear-gradient(135deg, rgba(123, 22, 40, 0.28), rgba(124, 58, 237, 0.14));
       border: 1px solid rgba(153, 27, 50, 0.55);
       border-radius: 18px;
       padding: 44px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
     }
     .plesy-tag {
       display: inline-block;
@@ -223,10 +237,19 @@
     }
     .plesy-box h2 { font-size: 2rem; margin-bottom: 12px; }
     .plesy-box p { color: #e4e4e7; max-width: 720px; margin-bottom: 24px; }
+    .plesy-logo {
+      height: 112px;
+      width: auto;
+      object-fit: contain;
+      border-radius: 12px;
+      background: rgba(8, 8, 10, 0.55);
+      padding: 10px;
+      border: 1px solid rgba(184, 50, 74, 0.35);
+    }
 
     .contact-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 18px;
     }
     .contact-card {
@@ -241,19 +264,28 @@
       color: var(--text-muted);
       margin-bottom: 6px;
     }
-    .contact-card a { font-weight: 600; color: var(--text); }
+    .contact-card a { font-weight: 600; color: var(--text); word-break: break-word; }
     .contact-card a:hover { color: #d45b72; }
 
     footer {
-      padding: 36px 0;
+      padding: 40px 0;
       color: var(--text-muted);
       font-size: 0.9rem;
       text-align: center;
+    }
+    .footer-logo {
+      height: 58px;
+      width: auto;
+      object-fit: contain;
+      border-radius: 8px;
+      margin: 0 auto 14px;
+      display: block;
     }
 
     @media (max-width: 860px) {
       .story-box { grid-template-columns: 1fr; }
       .nav-links { display: none; }
+      .brand img { height: 54px; }
     }
   </style>
 </head>
@@ -281,6 +313,7 @@
     <section class="hero">
       <div class="hero-bg"></div>
       <div class="container hero-content">
+        <img src="./logo.PNG" alt="Logo MukliCrew" class="hero-logo" />
         <div class="badge"><strong>Sound • Light • Production</strong> — Jablonec nad Nisou &amp; Liberec</div>
         <h1>Technika a produkce, která <span>udělá dojem</span></h1>
         <p>Jsme mladý produkční tým MukliCrew. Zajišťujeme ozvučení, světla, elektrodistribuci, foto/video, grafiku i kompletní produkci akcí.</p>
@@ -343,10 +376,13 @@
     <section>
       <div class="container">
         <div class="plesy-box">
-          <div class="plesy-tag">Připravujeme • Spuštění poptávek od února 2027</div>
-          <h2>Maturitní plesy s MukliCrew</h2>
-          <p>Chystáte maturitní ples? <strong>Poptávky na maturitní plesy začínáme přijímat od února 2027 – vše zatím připravujeme.</strong> Už teď si můžete prohlédnout, co pro plesy chystáme, nebo nám napsat dotaz.</p>
-          <a href="./plesy.html" class="btn btn-primary">Detail maturitních plesů</a>
+          <div>
+            <div class="plesy-tag">Připravujeme • Spuštění poptávek od února 2027</div>
+            <h2>Maturitní plesy s MukliCrew</h2>
+            <p>Chystáte maturitní ples? <strong>Poptávky na maturitní plesy začínáme přijímat od února 2027 – vše zatím připravujeme.</strong> Už teď si můžete prohlédnout, co pro plesy chystáme, nebo nám napsat dotaz.</p>
+            <a href="./plesy.html" class="btn btn-primary">Detail maturitních plesů</a>
+          </div>
+          <img src="./logo.PNG" alt="Logo MukliCrew" class="plesy-logo" />
         </div>
       </div>
     </section>
@@ -360,19 +396,19 @@
         <div class="contact-grid">
           <div class="contact-card">
             <span>Telefon</span>
-            <a href="tel:+420000000000">+420 000 000 000 (doplníme)</a>
+            <a href="tel:+420608416536">+420 608 416 536</a>
           </div>
           <div class="contact-card">
             <span>E-mail</span>
-            <a href="mailto:info@muklicrew.cz">info@muklicrew.cz (doplníme)</a>
+            <a href="mailto:Muklicrew.production@gmail.com">Muklicrew.production@gmail.com</a>
           </div>
           <div class="contact-card">
             <span>Instagram</span>
-            <a href="https://instagram.com" target="_blank" rel="noopener">Instagram MukliCrew</a>
+            <a href="https://www.instagram.com/muklicrew_sound_and_light/" target="_blank" rel="noopener">muklicrew_sound_and_light</a>
           </div>
           <div class="contact-card">
             <span>Facebook</span>
-            <a href="https://facebook.com" target="_blank" rel="noopener">Facebook MukliCrew</a>
+            <a href="https://www.facebook.com/MukliCREW.Sound.and.Light/" target="_blank" rel="noopener">MukliCREW.Sound.and.Light</a>
           </div>
         </div>
       </div>
@@ -381,6 +417,7 @@
 
   <footer>
     <div class="container">
+      <img src="./logo.PNG" alt="Logo MukliCrew" class="footer-logo" />
       <p><strong>MukliCrew</strong> – Sound • Light • Production | Jablonec nad Nisou &amp; okolí</p>
       <p style="margin-top: 6px;">© 2026 MukliCrew. Všechna práva vyhrazena.</p>
     </div>
