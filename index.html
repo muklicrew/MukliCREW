@@ -39,7 +39,6 @@
       padding: 0 20px;
     }
 
-    /* Horní lišta */
     header {
       position: sticky;
       top: 0;
@@ -112,7 +111,6 @@
       background: rgba(124, 58, 237, 0.12);
     }
 
-    /* Hero */
     .hero {
       position: relative;
       padding: 96px 0 88px;
@@ -142,4 +140,258 @@
       background: rgba(17, 17, 21, 0.9);
       border: 1px solid var(--border);
       font-size: 0.85rem;
-      color
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+    .badge strong { color: var(--red); }
+
+    .hero h1 {
+      font-size: clamp(2.3rem, 5vw, 4rem);
+      line-height: 1.08;
+      margin-bottom: 20px;
+    }
+    .hero h1 span { color: var(--red); }
+
+    .hero p {
+      color: #d4d4d8;
+      font-size: 1.1rem;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    section { padding: 78px 0; border-bottom: 1px solid var(--border); }
+
+    .section-head {
+      max-width: 700px;
+      margin-bottom: 40px;
+    }
+    .section-head h2 { font-size: 2rem; margin-bottom: 10px; }
+    .section-head p { color: var(--text-muted); }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: var(--red); }
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+    .card-body { padding: 22px; }
+    .card-body h3 { font-size: 1.18rem; margin-bottom: 8px; }
+    .card-body p { color: var(--text-muted); font-size: 0.95rem; }
+
+    .story-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .story-box p { color: var(--text-muted); margin-bottom: 14px; }
+    .story-box img {
+      width: 100%;
+      border-radius: 12px;
+      object-fit: cover;
+      max-height: 320px;
+    }
+
+    .plesy-box {
+      background: linear-gradient(135deg, rgba(230, 30, 42, 0.16), rgba(124, 58, 237, 0.16));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 44px 32px;
+    }
+    .plesy-tag {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(124, 58, 237, 0.22);
+      border: 1px solid rgba(124, 58, 237, 0.5);
+      color: #ede9fe;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+    }
+    .plesy-box h2 { font-size: 2rem; margin-bottom: 12px; }
+    .plesy-box p { color: #e4e4e7; max-width: 720px; margin-bottom: 24px; }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+    .contact-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .contact-card span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .contact-card a { font-weight: 600; color: var(--text); }
+    .contact-card a:hover { color: var(--red); }
+
+    footer {
+      padding: 36px 0;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    @media (max-width: 860px) {
+      .story-box { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="./index.html" class="brand">
+        <img src="./logo.PNG" alt="Logo MukliCrew" />
+        <span class="logo-text">Mukli<span>Crew</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="./index.html" class="active">Úvod</a></li>
+        <li><a href="./o-nas.html">O nás</a></li>
+        <li><a href="./sluzby.html">Služby</a></li>
+        <li><a href="./plesy.html">Maturitní plesy</a></li>
+        <li><a href="./kapely.html">Kapely</a></li>
+        <li><a href="./reference.html">Reference</a></li>
+        <li><a href="./kontakt.html">Kontakt</a></li>
+      </ul>
+      <a href="./kontakt.html" class="btn btn-primary">Poptat akci</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="container hero-content">
+        <div class="badge"><strong>Sound • Light • Production</strong> — Jablonec nad Nisou &amp; Liberec</div>
+        <h1>Technika a produkce, která <span>udělá dojem</span></h1>
+        <p>Jsme mladý produkční tým MukliCrew. Zajišťujeme ozvučení, světla, elektrodistribuci, foto/video, grafiku i kompletní produkci akcí.</p>
+        <div class="hero-actions">
+          <a href="./kontakt.html" class="btn btn-primary">Nezávazně poptat termín</a>
+          <a href="./sluzby.html" class="btn btn-outline">Všechny služby</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="story-box">
+          <div>
+            <div class="section-head" style="margin-bottom: 18px;">
+              <h2>Příběh MukliCrew</h2>
+              <p>Jak vznikl tým z Jablonce nad Nisou, který staví na poctivém zvuku a spolehlivosti.</p>
+            </div>
+            <p>MukliCrew vzniklo z nadšení pro živou hudbu, světelnou atmosféru a poctivou práci v zákulisí. Začínali jsme u menších akcí a postupně stavíme profesionální zázemí pro koncerty, festivaly, slavnosti i soukromé události.</p>
+            <p>Zakládáme si na čistém řešení, bezpečné elektroinstalaci a lidském přístupu – od první konzultace až po poslední zabalený kabel.</p>
+            <a href="./o-nas.html" class="btn btn-outline" style="margin-top: 8px;">Více o nás a týmu</a>
+          </div>
+          <img src="./ONDRA,MICHAL.JPG" alt="Tým MukliCrew" />
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <h2>Ukázky z našich akcí</h2>
+          <p>Reálné momenty z příprav, zvuku i samotného průběhu akcí.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <img src="./FOTO MIXPULT.JPG" alt="Zvuková režie a mixpult" />
+            <div class="card-body">
+              <h3>Zvuková režie</h3>
+              <p>Přesné nastavení zvuku pro kapely, mluvené slovo i venkovní prostory.</p>
+            </div>
+          </article>
+          <article class="card">
+            <img src="./FOTO BROKENI.JPG" alt="Realizace akce MukliCrew" />
+            <div class="card-body">
+              <h3>Produkce a atmosféra</h3>
+              <p>Koordinace techniky, světel a harmonogramu bez zbytečných prostojů.</p>
+            </div>
+          </article>
+          <article class="card">
+            <img src="./MICHAL MERCH.png" alt="MukliCrew merch a značka" />
+            <div class="card-body">
+              <h3>Značka a grafika</h3>
+              <p>Propagační materiály, vizuály a jednotný styl pro vaše akce.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="plesy-box">
+          <div class="plesy-tag">Připravujeme • Spuštění poptávek od února 2027</div>
+          <h2>Maturitní plesy s MukliCrew</h2>
+          <p>Chystáte maturitní ples? <strong>Poptávky na maturitní plesy začínáme přijímat od února 2027 – vše zatím připravujeme.</strong> Už teď si můžete prohlédnout, co pro plesy chystáme, nebo nám napsat dotaz.</p>
+          <a href="./plesy.html" class="btn btn-primary">Detail maturitních plesů</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <h2>Spojte se s námi</h2>
+          <p>Rychlý kontakt pro domluvu termínu i sociální sítě MukliCrew.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <span>Telefon</span>
+            <a href="tel:+420000000000">+420 000 000 000 (doplníme)</a>
+          </div>
+          <div class="contact-card">
+            <span>E-mail</span>
+            <a href="mailto:info@muklicrew.cz">info@muklicrew.cz (doplníme)</a>
+          </div>
+          <div class="contact-card">
+            <span>Instagram</span>
+            <a href="https://instagram.com" target="_blank" rel="noopener">Instagram MukliCrew</a>
+          </div>
+          <div class="contact-card">
+            <span>Facebook</span>
+            <a href="https://facebook.com" target="_blank" rel="noopener">Facebook MukliCrew</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong>MukliCrew</strong> – Sound • Light • Production | Jablonec nad Nisou &amp; okolí</p>
+      <p style="margin-top: 6px;">© 2026 MukliCrew. Všechna práva vyhrazena.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
