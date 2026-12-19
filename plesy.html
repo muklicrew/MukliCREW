@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maturitní plesy – MukliCrew</title>
+  <style>
+    :root {
+      --bg: #08080a;
+      --bg-card: #111115;
+      --text: #f5f5f7;
+      --muted: #a1a1aa;
+      --wine: #7b1628;
+      --wine-hover: #991b32;
+      --border: #23232c;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8, 8, 10, 0.94);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 84px;
+    }
+    .brand img {
+      height: 60px;
+      width: auto;
+      object-fit: contain;
+      border-radius: 8px;
+      display: block;
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      list-style: none;
+      font-size: 0.92rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--text); }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.2s ease;
+    }
+    .btn-primary { background: var(--wine); color: #fff; }
+    .btn-primary:hover { background: var(--wine-hover); }
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: rgba(17, 17, 21, 0.7);
+    }
+    .btn-outline:hover {
+      border-color: var(--wine-hover);
+      background: rgba(123, 22, 40, 0.22);
+    }
+
+    .page-hero {
+      padding: 72px 0 60px;
+      border-bottom: 1px solid var(--border);
+      background:
+        radial-gradient(circle at 80% 20%, rgba(123, 22, 40, 0.34), transparent 55%),
+        linear-gradient(180deg, rgba(8, 8, 10, 0.75), #08080a);
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid rgba(153, 27, 50, 0.6);
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 16px;
+    }
+    .badge strong { color: #e06c82; }
+    .page-hero h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+      line-height: 1.1;
+      max-width: 780px;
+      margin-bottom: 14px;
+    }
+    .page-hero h1 span { color: #c43b55; }
+    .page-hero p {
+      color: #d4d4d8;
+      font-size: 1.06rem;
+      max-width: 720px;
+    }
+
+    section {
+      padding: 70px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-head { max-width: 720px; margin-bottom: 32px; }
+    .section-head h2 { font-size: 2rem; margin-bottom: 8px; }
+    .section-head p { color: var(--muted); }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+    .card-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #e06c82;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .card h3 { font-size: 1.25rem; margin-bottom: 10px; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+    .step-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+    .step-num {
+      display: inline-block;
+      font-weight: 700;
+      color: #e06c82;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+    }
+    .step-card h3 { font-size: 1.1rem; margin-bottom: 6px; }
+    .step-card p { color: var(--muted); font-size: 0.93rem; }
+
+    .notice-box {
+      background: var(--bg-card);
+      border: 1px solid rgba(153, 27, 50, 0.55);
+      border-radius: 14px;
+      padding: 24px 26px;
+      margin-top: 28px;
+    }
+    .notice-box h3 { font-size: 1.15rem; margin-bottom: 6px; }
+    .notice-box p { color: #d4d4d8; font-size: 0.96rem; }
+
+    .cta-box {
+      background: linear-gradient(135deg, rgba(123, 22, 40, 0.34), rgba(17, 17, 21, 0.95));
+      border: 1px solid rgba(153, 27, 50, 0.6);
+      border-radius: 18px;
+      padding: 36px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .cta-box h2 { font-size: 1.8rem; margin-bottom: 8px; }
+    .cta-box p { color: #e4e4e7; max-width: 620px; }
+
+    footer {
+      padding: 38px 0;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.9rem;
+    }
+    .footer-logo {
+      height: 56px;
+      width: auto;
+      border-radius: 8px;
+      margin: 0 auto 12px;
+      display: block;
+    }
+
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="./index.html" class="brand" aria-label="MukliCrew úvod">
+        <img src="./logo.PNG" alt="Logo MukliCrew" onerror="this.style.display='none'" />
+      </a>
+      <ul class="nav-links">
+        <li><a href="./index.html">Úvod</a></li>
+        <li><a href="./o-nas.html">O nás</a></li>
+        <li><a href="./sluzby.html">Služby</a></li>
+        <li><a href="./plesy.html" class="active">Maturitní plesy</a></li>
+        <li><a href="./kapely.html">Kapely</a></li>
+        <li><a href="./reference.html">Reference</a></li>
+        <li><a href="./kontakt.html">Kontakt</a></li>
+      </ul>
+      <a href="./kontakt.html" class="btn btn-primary">Poptat akci</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="badge"><strong>Připravujeme</strong> • Poptávky od února 2027</div>
+        <h1>Maturitní plesy <span>bez starostí</span></h1>
+        <p>Od slavnostního šerpování až po poslední song na afterparty. Technika, program, speciální efekty, 3D vizuál i security – vše z jedněch rukou, ať se vy můžete soustředit na svůj večer.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <h2>Co všechno pro váš ples zajistíme</h2>
+          <p>Jedna domluva místo deseti různých dodavatelů – vše sladíme do posledního detailu.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <span class="card-tag">Technika</span>
+            <h3>Ozvučení a světelná show</h3>
+            <p>Čistý zvuk na proslovy, šerpování i živou kapelu. Nasvícení sálu a pódia, které podtrhne atmosféru celého večera.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">Show &amp; Efekty</span>
+            <h3>Studené jiskry a oheň</h3>
+            <p>Speciální efekty pro nezapomenutelný nástup, šerpování i vrchol večera – bezpečně připravené podle možností sálu.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">Příprava</span>
+            <h3>3D vizuál a osobní schůzka</h3>
+            <p>Sjednáme si s vámi schůzku, probereme vaši představu a připravíme 3D vizuál, abyste předem viděli, jak bude scéna a sál vypadat.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">Program</span>
+            <h3>Kapela, DJ i moderátor</h3>
+            <p>Zajistíme živou hudbu k tanci, afterparty sety DJe i zkušeného moderátora, který podrží harmonogram a udrží sál v tempu.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">Vizuál &amp; Foto</span>
+            <h3>Fotografování a grafika</h3>
+            <p>Reportážní fotky z celého večera plus jednotná grafika – plakáty, vstupenky, pozvánky a vizuály na sociální sítě.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">Bezpečnost &amp; Prostor</span>
+            <h3>Security, sál a elektrodistribuce</h3>
+            <p>Pomůžeme se zajištěním prostoru, bezpečnou elektrodistribucí a domluvíme i spolehlivou security pro hladký a bezpečný průběh.</p>
+          </article>
+        </div>
+
+        <div class="notice-box">
+          <h3>Spuštění poptávek: únor 2027</h3>
+          <p>Aktuálně ladíme balíčky a termíny tak, aby pro vás byla organizace co nejjednodušší. Oficiální příjem poptávek na maturitní plesy spouštíme <strong>od února 2027</strong> – pokud už máte předběžný termín nebo dotaz, klidně se nám ozvěte.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <h2>Jak to bude probíhat</h2>
+          <p>Jednáte přímo s námi třemi (Michal, Ondra, Štěpán) bez zbytečného přeposílání.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">01</span>
+            <h3>První kontakt</h3>
+            <p>Napište nám školu, orientační termín a představu o počtu hostů.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">02</span>
+            <h3>Osobní schůzka</h3>
+            <p>Sejdeme se, probereme prostor, program, efekty i security.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">03</span>
+            <h3>3D vizuál a plán</h3>
+            <p>Připravíme 3D náhled scény a jasný harmonogram celého večera.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">04</span>
+            <h3>Den D</h3>
+            <p>Vše postavíme, ohlídáme bezpečný průběh a vy si jen užijete ples.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <h2>Chystáte maturitní ples?</h2>
+            <p>Napište nám orientační termín, školu a počet hostů – zařadíme vás mezi první zájemce a od února 2027 se vám ozveme s konkrétní nabídkou a návrhem schůzky.</p>
+          </div>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <a href="./kontakt.html" class="btn btn-primary">Napsat dotaz</a>
+            <a href="./sluzby.html" class="btn btn-outline">Všechny služby</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <img src="./logo.PNG" alt="Logo MukliCrew" class="footer-logo" onerror="this.style.display='none'" />
+      <p><strong>MukliCrew</strong> – Sound • Light • Production | Jablonec nad Nisou &amp; okolí</p>
+      <p style="margin-top: 6px;">
+        <a href="tel:+420608416536">+420 608 416 536</a> •
+        <a href="mailto:Muklicrew.production@gmail.com">Muklicrew.production@gmail.com</a>
+      </p>
+      <p style="margin-top: 6px;">
+        <a href="https://www.instagram.com/muklicrew_sound_and_light/" target="_blank" rel="noopener">Instagram</a> •
+        <a href="https://www.facebook.com/MukliCREW.Sound.and.Light/" target="_blank" rel="noopener">Facebook</a>
+      </p>
+      <p style="margin-top: 6px;">© 2026 MukliCrew. Všechna práva vyhrazena.</p>
+    </div>
+  </footer>
+</body>
+</html>
