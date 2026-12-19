@@ -1,178 +1,480 @@
-
 <!DOCTYPE html>
 <html lang="cs">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="MukliCrew – zvuk, světla a produkce akcí v Jablonci nad Nisou a okolí.">
-  <title>MukliCrew | Sound • Light • Production</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MukliCrew – Sound • Light • Production</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    :root {
+      --bg: #08080a;
+      --bg-card: #111115;
+      --bg-elevated: #18181f;
+      --text: #f5f5f7;
+      --text-muted: #a1a1aa;
+      --red: #e61e2a;
+      --red-hover: #ff2e3a;
+      --purple: #7c3aed;
+      --border: #23232c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      background: #101010;
-      color: #f5f5f5;
-      font-family: Arial, sans-serif;
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
       line-height: 1.6;
+      overflow-x: hidden;
     }
-    a { color: inherit; text-decoration: none; }
+
+    h1, h2, h3, .logo {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navigace */
     header {
-      padding: 22px 8%;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8, 8, 10, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #292929;
-      background: #101010;
+      height: 72px;
     }
-    .logo { font-size: 25px; font-weight: 900; letter-spacing: 1px; }
-    .logo span { color: #e53935; }
-    nav { display: flex; gap: 25px; flex-wrap: wrap; }
-    nav a { color: #ccc; font-size: 14px; }
-    nav a:hover { color: #e53935; }
-    .hero {
-      min-height: 570px;
-      padding: 110px 8%;
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .logo span {
+      color: var(--red);
+    }
+
+    .nav-links {
       display: flex;
-      align-items: center;
-      background: linear-gradient(90deg, #101010 5%, #101010dd 55%, #10101066),
-        radial-gradient(circle at 80% 45%, #6d1717, #171010 65%);
+      gap: 24px;
+      list-style: none;
+      font-size: 0.95rem;
+      color: var(--text-muted);
     }
-    .hero-content { max-width: 760px; }
-    .tag {
-      color: #ef4540;
-      font-weight: bold;
-      letter-spacing: 4px;
-      font-size: 13px;
+
+    .nav-links a:hover {
+      color: var(--text);
     }
-    h1 { font-size: clamp(42px, 7vw, 76px); line-height: 1.05; margin: 20px 0; }
-    h1 span { color: #e53935; }
-    .hero p { color: #ccc; max-width: 600px; font-size: 18px; }
-    .button {
+
+    .btn {
       display: inline-block;
-      margin-top: 30px;
-      padding: 14px 25px;
-      background: #e53935;
-      color: white;
-      font-weight: bold;
-      border-radius: 3px;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border: none;
     }
-    section { padding: 85px 8%; }
-    .section-title { font-size: 36px; margin-bottom: 12px; }
-    .section-title span { color: #e53935; }
-    .intro { color: #aaa; max-width: 650px; margin-bottom: 35px; }
-    .services {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 18px;
+
+    .btn-primary {
+      background: var(--red);
+      color: #fff;
     }
-    .service {
-      padding: 28px;
-      background: #1b1b1b;
-      border: 1px solid #303030;
-      border-top: 3px solid #e53935;
+
+    .btn-primary:hover {
+      background: var(--red-hover);
+      transform: translateY(-1px);
     }
-    .service h3 { margin-bottom: 10px; font-size: 21px; }
-    .service p { color: #aaa; font-size: 14px; }
-    .about { background: #171717; }
-    .about p { max-width: 760px; color: #bbb; }
-    .contact { text-align: center; }
-    .contact p { color: #aaa; }
-    footer {
-      padding: 25px 8%;
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--purple);
+      background: rgba(124, 58, 237, 0.1);
+    }
+
+    /* Hero sekce */
+    .hero {
+      padding: 100px 0 90px;
       text-align: center;
-      border-top: 1px solid #292929;
-      color: #777;
-      font-size: 13px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(230, 30, 42, 0.18), transparent 55%),
+        radial-gradient(circle at 80% 30%, rgba(124, 58, 237, 0.12), transparent 45%);
     }
-    @media (max-width: 650px) {
-      header { align-items: flex-start; flex-direction: column; gap: 15px; }
-      nav { gap: 15px; }
-      .hero { padding-top: 85px; padding-bottom: 85px; }
-      section { padding: 65px 7%; }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .badge strong {
+      color: var(--red);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: var(--red);
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 36px;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Sekce */
+    section {
+      padding: 80px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 48px;
+    }
+
+    .section-head h2 {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+    }
+
+    /* Karty */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--red);
+      transform: translateY(-3px);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Maturitní plesy banner */
+    .plesy-box {
+      background: linear-gradient(135deg, rgba(230, 30, 42, 0.14), rgba(124, 58, 237, 0.14));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 48px 32px;
+      text-align: center;
+    }
+
+    .plesy-box h2 {
+      font-size: 2rem;
+      margin-bottom: 14px;
+    }
+
+    .plesy-box p {
+      max-width: 650px;
+      margin: 0 auto 28px;
+      color: var(--text-muted);
+    }
+
+    /* Poptávkový formulář */
+    .form-wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    label {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--red);
+    }
+
+    .form-note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    /* Patička */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .form-wrap {
+        padding: 24px;
+      }
     }
   </style>
 </head>
 <body>
 
-<header>
-  <div class="logo">MUKLI<span>CREW</span></div>
-  <nav>
-    <a href="#uvod">Úvod</a>
-    <a href="#sluzby">Služby</a>
-    <a href="#onas">O nás</a>
-    <a href="#kontakt">Kontakt</a>
-  </nav>
-</header>
-
-<main>
-  <div class="hero" id="uvod">
-    <div class="hero-content">
-      <div class="tag">SOUND • LIGHT • PRODUCTION</div>
-      <h1>TVŮJ EVENT.<br><span>NAŠE PRODUKCE.</span></h1>
-      <p>
-        Zvuk, světla a kompletní produkce akcí.
-        Jsme mladý tým z Jablonce nad Nisou,
-        který se stará o technické zázemí a atmosféru vašich akcí.
-      </p>
-      <a class="button" href="#kontakt">POJĎME SPOLUPRACOVAT</a>
+  <header>
+    <div class="container nav">
+      <a href="#uvod" class="logo">Mukli<span>Crew</span></a>
+      <ul class="nav-links">
+        <li><a href="#o-nas">O nás</a></li>
+        <li><a href="#sluzby">Služby</a></li>
+        <li><a href="#plesy">Maturitní plesy</a></li>
+        <li><a href="#poptavka">Kontakt</a></li>
+      </ul>
+      <a href="#poptavka" class="btn btn-primary">Poptat akci</a>
     </div>
-  </div>
+  </header>
 
-  <section id="sluzby">
-    <h2 class="section-title">CO <span>DĚLÁME</span></h2>
-    <p class="intro">
-      Od technického zajištění až po kompletní organizaci.
-      Každou akci řešíme individuálně.
-    </p>
-    <div class="services">
-      <article class="service">
-        <h3>Zvuk</h3>
-        <p>Ozvučení kapel, koncertů, slavností, plesů a dalších akcí.</p>
-      </article>
-      <article class="service">
-        <h3>Světla</h3>
-        <p>Světelný design, LED PAR, pohyblivé hlavy a světelné efekty.</p>
-      </article>
-      <article class="service">
-        <h3>Elektro</h3>
-        <p>Technické a elektrické zajištění akcí a potřebná distribuce.</p>
-      </article>
-      <article class="service">
-        <h3>Produkce</h3>
-        <p>Plánování, koordinace a technická příprava akcí.</p>
-      </article>
-      <article class="service">
-        <h3>Foto a video</h3>
-        <p>Fotografie, videa a vzpomínky na vaše události.</p>
-      </article>
-      <article class="service">
-        <h3>Hudební program</h3>
-        <p>Pomoc s výběrem kapel a zajištěním hudebního programu.</p>
-      </article>
+  <main>
+    <section id="uvod" class="hero" style="border-top: none;">
+      <div class="container">
+        <div class="badge"><strong>Sound • Light • Production</strong> — Jablonec nad Nisou &amp; okolí</div>
+        <h1>Postaráme se o to,<br />aby vaše akce <span>zazářila</span></h1>
+        <p>Jsme mladý produkční tým MukliCrew. Zajišťujeme kompletní technické i organizační zázemí pro koncerty, festivaly, maturitní plesy, svatby i firemní akce.</p>
+        <div class="hero-actions">
+          <a href="#poptavka" class="btn btn-primary">Nezávazně poptat termín</a>
+          <a href="#sluzby" class="btn btn-outline">Prohlédnout služby</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="o-nas">
+      <div class="container">
+        <div class="section-head">
+          <h2>Kdo jsme – MukliCrew</h2>
+          <p>Působíme především v Jablonci nad Nisou, Liberci a okolí, ale rádi vyjedeme kamkoliv za skvělou akcí.</p>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <h3>Koncerty a festivaly</h3>
+            <p>Technické zajištění od malých klubových koncertů po městské slavnosti a venkovní festivaly.</p>
+          </div>
+          <div class="card">
+            <h3>Maturitní plesy a svatby</h3>
+            <p>Profesionální zvuk, světelná show, moderování a plynulý průběh celého večera bez stresu.</p>
+          </div>
+          <div class="card">
+            <h3>Sportovní a firemní akce</h3>
+            <p>Spolehlivé ozvučení, elektrodistribuce a produkční dohled na míru vaší události.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sluzby">
+      <div class="container">
+        <div class="section-head">
+          <h2>Naše služby</h2>
+          <p>Vše pod jednou střechou – od první jiskry až po poslední tón.</p>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <h3>Ozvučení</h3>
+            <p>Kvalitní ozvučení akcí, koncertů a mluveného slova s čistým zvukem v každém prostoru.</p>
+          </div>
+          <div class="card">
+            <h3>Osvětlení</h3>
+            <p>Moderní světelná technika, efekty a atmosféra přesně podle charakteru vaší akce.</p>
+          </div>
+          <div class="card">
+            <h3>Elektroinstalace</h3>
+            <p>Bezpečná elektrodistribuce a kabeláž pro venkovní i vnitřní akce všech velikostí.</p>
+          </div>
+          <div class="card">
+            <h3>Kompletní produkce</h3>
+            <p>Organizace, harmonogram a koordinace všech dodavatelů, abyste si mohli akci užít.</p>
+          </div>
+          <div class="card">
+            <h3>Foto &amp; Video</h3>
+            <p>Zachycení atmosféry vaší akce ve špičkové kvalitě pro vzpomínky i propagaci.</p>
+          </div>
+          <div class="card">
+            <h3>Grafika &amp; Kapely</h3>
+            <p>Propagační materiály, plakáty, zajištění kapel, hudebního programu a moderování.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="plesy">
+      <div class="container">
+        <div class="plesy-box">
+          <h2>Maturitní plesy na klíč</h2>
+          <p>Chystáte maturitní ples? Zajistíme kompletní techniku, světla, zvuk, moderátora, kapelu, foto/video i grafiku pozvánek a plakátů.</p>
+          <a href="#poptavka" class="btn btn-primary">Poptat celý maturitní ples</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="poptavka">
+      <div class="container">
+        <div class="section-head">
+          <h2>Nezávazná poptávka</h2>
+          <p>Napište nám pár detailů o vaší akci a my se vám brzy ozveme. Odeslání poptávky automaticky nerezervuje termín – vše spolu nejprve potvrdíme.</p>
+        </div>
+        <div class="form-wrap">
+          <form onsubmit="event.preventDefault(); alert('Děkujeme! Toto je zatím testovací verze formuláře. V dalším kroku jej napojíme na skutečnou databázi.');">
+            <div class="form-grid">
+              <div class="field">
+                <label for="jmeno">Jméno a příjmení *</label>
+                <input id="jmeno" type="text" required placeholder="Jan Novák" />
+              </div>
+              <div class="field">
+                <label for="email">E-mail *</label>
+                <input id="email" type="email" required placeholder="jan@example.cz" />
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="telefon">Telefon *</label>
+                <input id="telefon" type="tel" required placeholder="+420 123 456 789" />
+              </div>
+              <div class="field">
+                <label for="typ">Typ akce *</label>
+                <select id="typ" required>
+                  <option value="">Vyberte typ akce...</option>
+                  <option>Maturitní ples</option>
+                  <option>Koncert</option>
+                  <option>Festival / městská slavnost</option>
+                  <option>Svatba / oslava</option>
+                  <option>Sportovní akce</option>
+                  <option>Firemní / společenská akce</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="datum">Datum akce *</label>
+                <input id="datum" type="date" required />
+              </div>
+              <div class="field">
+                <label for="misto">Místo konání *</label>
+                <input id="misto" type="text" required placeholder="Jablonec nad Nisou" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="poznamka">Požadované služby, očekávaná návštěvnost a poznámka</label>
+              <textarea id="poznamka" rows="4" placeholder="Např. zvuk, světla, moderování, cca 200 lidí..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Odeslat nezávaznou poptávku</button>
+            <p class="form-note">Termín bude obsazen až po našem schválení.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong>MukliCrew</strong> – Sound • Light • Production | Jablonec nad Nisou &amp; okolí</p>
+      <p style="margin-top: 6px;">© 2026 MukliCrew. Všechna práva vyhrazena.</p>
     </div>
-  </section>
-
-  <section class="about" id="onas">
-    <h2 class="section-title">KDO JSME <span>MY?</span></h2>
-    <p>
-      MukliCrew je mladá produkční parta z Jablonce nad Nisou.
-      Spojuje nás muzika, technika a chuť vytvářet akce,
-      na které se nezapomíná. Baví nás všechno kolem eventů –
-      od prvního plánování až po poslední kabel po skončení akce.
-    </p>
-  </section>
-
-  <section class="contact" id="kontakt">
-    <h2 class="section-title">PLÁNUJETE <span>AKCI?</span></h2>
-    <p>Ozvěte se nám a společně vymyslíme technické řešení.</p>
-    <a class="button" href="mailto:">NAPIŠTE NÁM</a>
-    <p style="margin-top:18px">Jablonec nad Nisou a okolí</p>
-  </section>
-</main>
-
-<footer>
-  MUKLICREW © 2026 | SOUND • LIGHT • PRODUCTION
-</footer>
+  </footer>
 
 </body>
 </html>
