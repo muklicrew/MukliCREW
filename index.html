@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MukliCrew – zvuk, světla a produkce akcí v Jablonci nad Nisou a okolí.">
+  <title>MukliCrew | Sound • Light • Production</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: #101010;
+      color: #f5f5f5;
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    header {
+      padding: 22px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #292929;
+      background: #101010;
+    }
+    .logo { font-size: 25px; font-weight: 900; letter-spacing: 1px; }
+    .logo span { color: #e53935; }
+    nav { display: flex; gap: 25px; flex-wrap: wrap; }
+    nav a { color: #ccc; font-size: 14px; }
+    nav a:hover { color: #e53935; }
+    .hero {
+      min-height: 570px;
+      padding: 110px 8%;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(90deg, #101010 5%, #101010dd 55%, #10101066),
+        radial-gradient(circle at 80% 45%, #6d1717, #171010 65%);
+    }
+    .hero-content { max-width: 760px; }
+    .tag {
+      color: #ef4540;
+      font-weight: bold;
+      letter-spacing: 4px;
+      font-size: 13px;
+    }
+    h1 { font-size: clamp(42px, 7vw, 76px); line-height: 1.05; margin: 20px 0; }
+    h1 span { color: #e53935; }
+    .hero p { color: #ccc; max-width: 600px; font-size: 18px; }
+    .button {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 14px 25px;
+      background: #e53935;
+      color: white;
+      font-weight: bold;
+      border-radius: 3px;
+    }
+    section { padding: 85px 8%; }
+    .section-title { font-size: 36px; margin-bottom: 12px; }
+    .section-title span { color: #e53935; }
+    .intro { color: #aaa; max-width: 650px; margin-bottom: 35px; }
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+    .service {
+      padding: 28px;
+      background: #1b1b1b;
+      border: 1px solid #303030;
+      border-top: 3px solid #e53935;
+    }
+    .service h3 { margin-bottom: 10px; font-size: 21px; }
+    .service p { color: #aaa; font-size: 14px; }
+    .about { background: #171717; }
+    .about p { max-width: 760px; color: #bbb; }
+    .contact { text-align: center; }
+    .contact p { color: #aaa; }
+    footer {
+      padding: 25px 8%;
+      text-align: center;
+      border-top: 1px solid #292929;
+      color: #777;
+      font-size: 13px;
+    }
+    @media (max-width: 650px) {
+      header { align-items: flex-start; flex-direction: column; gap: 15px; }
+      nav { gap: 15px; }
+      .hero { padding-top: 85px; padding-bottom: 85px; }
+      section { padding: 65px 7%; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">MUKLI<span>CREW</span></div>
+  <nav>
+    <a href="#uvod">Úvod</a>
+    <a href="#sluzby">Služby</a>
+    <a href="#onas">O nás</a>
+    <a href="#kontakt">Kontakt</a>
+  </nav>
+</header>
+
+<main>
+  <div class="hero" id="uvod">
+    <div class="hero-content">
+      <div class="tag">SOUND • LIGHT • PRODUCTION</div>
+      <h1>TVŮJ EVENT.<br><span>NAŠE PRODUKCE.</span></h1>
+      <p>
+        Zvuk, světla a kompletní produkce akcí.
+        Jsme mladý tým z Jablonce nad Nisou,
+        který se stará o technické zázemí a atmosféru vašich akcí.
+      </p>
+      <a class="button" href="#kontakt">POJĎME SPOLUPRACOVAT</a>
+    </div>
+  </div>
+
+  <section id="sluzby">
+    <h2 class="section-title">CO <span>DĚLÁME</span></h2>
+    <p class="intro">
+      Od technického zajištění až po kompletní organizaci.
+      Každou akci řešíme individuálně.
+    </p>
+    <div class="services">
+      <article class="service">
+        <h3>Zvuk</h3>
+        <p>Ozvučení kapel, koncertů, slavností, plesů a dalších akcí.</p>
+      </article>
+      <article class="service">
+        <h3>Světla</h3>
+        <p>Světelný design, LED PAR, pohyblivé hlavy a světelné efekty.</p>
+      </article>
+      <article class="service">
+        <h3>Elektro</h3>
+        <p>Technické a elektrické zajištění akcí a potřebná distribuce.</p>
+      </article>
+      <article class="service">
+        <h3>Produkce</h3>
+        <p>Plánování, koordinace a technická příprava akcí.</p>
+      </article>
+      <article class="service">
+        <h3>Foto a video</h3>
+        <p>Fotografie, videa a vzpomínky na vaše události.</p>
+      </article>
+      <article class="service">
+        <h3>Hudební program</h3>
+        <p>Pomoc s výběrem kapel a zajištěním hudebního programu.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="about" id="onas">
+    <h2 class="section-title">KDO JSME <span>MY?</span></h2>
+    <p>
+      MukliCrew je mladá produkční parta z Jablonce nad Nisou.
+      Spojuje nás muzika, technika a chuť vytvářet akce,
+      na které se nezapomíná. Baví nás všechno kolem eventů –
+      od prvního plánování až po poslední kabel po skončení akce.
+    </p>
+  </section>
+
+  <section class="contact" id="kontakt">
+    <h2 class="section-title">PLÁNUJETE <span>AKCI?</span></h2>
+    <p>Ozvěte se nám a společně vymyslíme technické řešení.</p>
+    <a class="button" href="mailto:">NAPIŠTE NÁM</a>
+    <p style="margin-top:18px">Jablonec nad Nisou a okolí</p>
+  </section>
+</main>
+
+<footer>
+  MUKLICREW © 2026 | SOUND • LIGHT • PRODUCTION
+</footer>
+
+</body>
+</html>
