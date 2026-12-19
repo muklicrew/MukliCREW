@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Služby – MukliCrew</title>
+  <style>
+    :root {
+      --bg: #08080a;
+      --bg-card: #111115;
+      --text: #f5f5f7;
+      --muted: #a1a1aa;
+      --wine: #7b1628;
+      --wine-hover: #991b32;
+      --border: #23232c;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8, 8, 10, 0.94);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 84px;
+    }
+    .brand img {
+      height: 60px;
+      width: auto;
+      object-fit: contain;
+      border-radius: 8px;
+      display: block;
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      list-style: none;
+      font-size: 0.92rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--text); }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.2s ease;
+    }
+    .btn-primary { background: var(--wine); color: #fff; }
+    .btn-primary:hover { background: var(--wine-hover); }
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: rgba(17, 17, 21, 0.7);
+    }
+    .btn-outline:hover {
+      border-color: var(--wine-hover);
+      background: rgba(123, 22, 40, 0.22);
+    }
+
+    .page-hero {
+      padding: 72px 0 60px;
+      border-bottom: 1px solid var(--border);
+      background:
+        radial-gradient(circle at 80% 20%, rgba(123, 22, 40, 0.32), transparent 55%),
+        linear-gradient(180deg, rgba(8, 8, 10, 0.75), #08080a);
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 16px;
+    }
+    .badge strong { color: #e06c82; }
+    .page-hero h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+      line-height: 1.1;
+      max-width: 780px;
+      margin-bottom: 14px;
+    }
+    .page-hero h1 span { color: #c43b55; }
+    .page-hero p {
+      color: #d4d4d8;
+      font-size: 1.06rem;
+      max-width: 720px;
+    }
+
+    section {
+      padding: 70px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-head { max-width: 720px; margin-bottom: 32px; }
+    .section-head h2 { font-size: 2rem; margin-bottom: 8px; }
+    .section-head p { color: var(--muted); }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+    .card-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #e06c82;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .card h3 { font-size: 1.25rem; margin-bottom: 10px; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+    .step-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+    .step-num {
+      display: inline-block;
+      font-weight: 700;
+      color: #e06c82;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+    }
+    .step-card h3 { font-size: 1.1rem; margin-bottom: 6px; }
+    .step-card p { color: var(--muted); font-size: 0.93rem; }
+
+    .cta-box {
+      background: linear-gradient(135deg, rgba(123, 22, 40, 0.34), rgba(17, 17, 21, 0.95));
+      border: 1px solid rgba(153, 27, 50, 0.6);
+      border-radius: 18px;
+      padding: 36px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .cta-box h2 { font-size: 1.8rem; margin-bottom: 8px; }
+    .cta-box p { color: #e4e4e7; max-width: 620px; }
+
+    footer {
+      padding: 38px 0;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.9rem;
+    }
+    .footer-logo {
+      height: 56px;
+      width: auto;
+      border-radius: 8px;
+      margin: 0 auto 12px;
+      display: block;
+    }
+
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="./index.html" class="brand" aria-label="MukliCrew úvod">
+        <img src="./logo.PNG" alt="Logo MukliCrew" onerror="this.style.display='none'" />
+      </a>
+      <ul class="nav-links">
+        <li><a href="./index.html">Úvod</a></li>
+        <li><a href="./o-nas.html">O nás</a></li>
+        <li><a href="./sluzby.html" class="active">Služby</a></li>
+        <li><a href="./plesy.html">Maturitní plesy</a></li>
+        <li><a href="./kapely.html">Kapely</a></li>
+        <li><a href="./reference.html">Reference</a></li>
+        <li><a href="./kontakt.html">Kontakt</a></li>
+      </ul>
+      <a href="./kontakt.html" class="btn btn-primary">Poptat akci</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="badge"><strong>Služby</strong> — Od techniky po kompletní produkci</div>
+        <h1>Vše pro vaši akci <span>na jednom místě</span></h1>
+        <p>Můžete si objednat jen konkrétní část (třeba zvuk, světla nebo grafiku), nebo nám svěřit celý večer od návrhu prostoru a programu až po závěrečný úklid.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <h2>Technika a realizace</h2>
+          <p>Spolehlivé zázemí pro koncerty, festivaly, slavnosti, firemní večírky i klubové noci.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <span class="card-tag">Zvuk</span>
+            <h3>Ozvučení akcí</h3>
+            <p>Čistý, vyvážený zvuk pro kapely všech žánrů, orchestry, mluvené slovo i venkovní prostranství.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">Světla</span>
+            <h3>Osvětlení a atmosféra</h3>
+            <p>Světelný design a dynamika přizpůsobená hudbě – od decentního nasvícení až po koncertní show.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">Elektro &amp; produkce</span>
+            <h3>Elektrodistribuce a produkce od A do Z</h3>
+            <p>Bezpečné rozvody, koordinace harmonogramu a kompletní zajištění akce – ověřené na festivalu Rockování na kotlině.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <h2>Program, vizuál a zázemí</h2>
+          <p>Doplňkové služby, díky kterým nemusíte koordinovat desítky různých kontaktů.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <span class="card-tag">Program</span>
+            <h3>Kapely, DJ a moderátor</h3>
+            <p>Zajistíme vystupující kapely, DJ sety i moderování podle charakteru akce a cílového publika.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">Vizuál</span>
+            <h3>Fotografování a příprava grafiky</h3>
+            <p>Reportážní fotky z akce i tvorba plakátů, vizuálů pro sítě a podkladů v jednotném stylu.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">Místo</span>
+            <h3>Zajištění prostorů</h3>
+            <p>Pomůžeme vybrat a domluvit vhodné prostory s ohledem na kapacitu, program i technické možnosti.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <h2>Jak spolupráce probíhá</h2>
+          <p>Rychlá domluva bez zbytečného papírování.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">01</span>
+            <h3>Poptávka</h3>
+            <p>Pošlete termín, představu o akci a které služby vás zajímají.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">02</span>
+            <h3>Návrh na míru</h3>
+            <p>Sladíme techniku, prostor, program i rozpočet tak, aby dávaly smysl.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">03</span>
+            <h3>Realizace</h3>
+            <p>Postavíme, nazvučíme, nafotíme a pohlídáme hladký průběh akce.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">04</span>
+            <h3>Dokončení</h3>
+            <p>Po skončení vše bezpečně sbalíme a předáme čisté zázemí.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <h2>Potřebujete jen část služeb, nebo celou akci?</h2>
+            <p>Ozvete se nám a připravíme návrh přesně pro váš termín. Poptávky na maturitní plesy spouštíme od února 2027.</p>
+          </div>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <a href="./kontakt.html" class="btn btn-primary">Poptat termín</a>
+            <a href="./plesy.html" class="btn btn-outline">Maturitní plesy</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <img src="./logo.PNG" alt="Logo MukliCrew" class="footer-logo" onerror="this.style.display='none'" />
+      <p><strong>MukliCrew</strong> – Sound • Light • Production | Jablonec nad Nisou &amp; okolí</p>
+      <p style="margin-top: 6px;">
+        <a href="tel:+420608416536">+420 608 416 536</a> •
+        <a href="mailto:Muklicrew.production@gmail.com">Muklicrew.production@gmail.com</a>
+      </p>
+      <p style="margin-top: 6px;">
+        <a href="https://www.instagram.com/muklicrew_sound_and_light/" target="_blank" rel="noopener">Instagram</a> •
+        <a href="https://www.facebook.com/MukliCREW.Sound.and.Light/" target="_blank" rel="noopener">Facebook</a>
+      </p>
+      <p style="margin-top: 6px;">© 2026 MukliCrew. Všechna práva vyhrazena.</p>
+    </div>
+  </footer>
+</body>
+</html>
