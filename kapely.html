@@ -126,15 +126,35 @@
 
     .grid-2 {
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 28px;
-      align-items: center;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
     }
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
       gap: 20px;
     }
+
+    .edition-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+    }
+    .edition-card.featured {
+      border-color: rgba(153, 27, 50, 0.65);
+      background: linear-gradient(160deg, rgba(123, 22, 40, 0.22), var(--bg-card) 60%);
+    }
+    .edition-year {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #e06c82;
+      margin-bottom: 8px;
+    }
+    .edition-card h3 { font-size: 1.4rem; margin-bottom: 12px; }
+    .edition-card p { color: #d4d4d8; font-size: 0.98rem; }
 
     .card {
       background: var(--bg-card);
@@ -151,33 +171,8 @@
       font-weight: 600;
       margin-bottom: 8px;
     }
-    .card h3 { font-size: 1.22rem; margin-bottom: 10px; }
+    .card h3 { font-size: 1.2rem; margin-bottom: 8px; }
     .card p { color: var(--muted); font-size: 0.95rem; }
-
-    .photo-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-    }
-    .photo-box img {
-      width: 100%;
-      max-height: 360px;
-      object-fit: cover;
-      display: block;
-    }
-    .photo-cap {
-      padding: 14px 18px;
-      color: var(--muted);
-      font-size: 0.88rem;
-      border-top: 1px solid var(--border);
-    }
-
-    .story-text p {
-      color: #d4d4d8;
-      margin-bottom: 16px;
-      font-size: 1rem;
-    }
 
     .cta-box {
       background: linear-gradient(135deg, rgba(123, 22, 40, 0.34), rgba(17, 17, 21, 0.95));
@@ -208,7 +203,6 @@
     }
 
     @media (max-width: 860px) {
-      .grid-2 { grid-template-columns: 1fr; }
       .nav-links { display: none; }
     }
   </style>
@@ -235,18 +229,89 @@
   <main>
     <section class="page-hero">
       <div class="container">
-        <div class="badge"><strong>Vlajkový projekt</strong> • Produkce od A do Z</div>
+        <div class="badge"><strong>Autokemp Tanvald</strong> • Další ročník 3. 7. 2027 (sobota)</div>
         <h1>Rockování <span>na kotlině</span></h1>
-        <p>Festival, který jsme jako MukliCrew vzali kompletně pod svá křídla – od prvotní myšlenky, koordinace a elektrodistribuce až po ozvučení, světla a hladký průběh celého dne.</p>
+        <p>Vlastní festivalový projekt MukliCrew – od prvního nápadu, příprav a elektrodistribuce přes zvuk a světla až po provoz v areálu a závěrečný úklid.</p>
       </div>
     </section>
 
     <section>
       <div class="container">
+        <div class="section-head">
+          <h2>Ročníky v Autokempu Tanvald</h2>
+          <p>Lokální setkání fanoušků kytarové muziky, kapel a lidí z regionu, které drží pohromadě celá parta MukliCrew.</p>
+        </div>
         <div class="grid-2">
-          <div class="story-text">
-            <div class="section-head" style="margin-bottom:18px;">
-              <h2>Naše největší škola i vizitka</h2>
-              <p>Ukázka toho, jak vypadá festivalová produkce, když do toho dáte maximum.</p>
-            </div>
-            <p><strong>Rockování na kotlině</strong> je pro nás důkazem, že i ve tříčlenném týmu (
+          <article class="edition-card">
+            <span class="edition-year">2026</span>
+            <h3>Nultý ročník</h3>
+            <p>Nultý ročník se odehrál v Autokempu Tanvald jako lokální setkání fanoušků kytarové muziky, kapel a lidí z okolí. Hrálo se, bavilo se a celá parta MukliCrew si za tím stála od prvního nápadu až po poslední úklid.</p>
+          </article>
+          <article class="edition-card featured">
+            <span class="edition-year">2027 • 3. 7. (sobota)</span>
+            <h3>V přípravě – vracíme se do Tanvaldu</h3>
+            <p>Vracíme se zpátky do Autokempu Tanvald – hraje se, potkávají se lidi z regionu a večer to žije pod pódiem. Vše zatím momentálně připravujeme; na všem od příprav a techniky až po provoz v areálu dále zajišťuje a pořádá MukliCrew.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <h2>Co na festivalu držíme v rukách</h2>
+          <p>Kompletní produkční zázemí, které stejně dobře funguje i na akcích pro další pořadatele.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <span class="card-tag">Zvuk &amp; Světla</span>
+            <h3>Pódiová technika</h3>
+            <p>Ozvučení kapel, monitoring, světelná atmosféra a hladké přestavby mezi vystoupeními.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">Zázemí</span>
+            <h3>Elektrodistribuce a provoz</h3>
+            <p>Bezpečné rozvody, koordinace areálu a dohled nad chodem celého dne v Autokempu Tanvald.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">Komunita</span>
+            <h3>Program a atmosféra</h3>
+            <p>Propojení kapel, místních fanoušků a zázemí, kde to večer žije pod pódiem.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <h2>Chcete se zapojit nebo řešíte vlastní akci?</h2>
+            <p>Ať už jde o kapelu, partnerství kolem Rockování na kotlině nebo vlastní produkci, ozvěte se nám.</p>
+          </div>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <a href="./kontakt.html" class="btn btn-primary">Kontaktovat MukliCrew</a>
+            <a href="./reference.html" class="btn btn-outline">Další reference</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <img src="./logo.PNG" alt="Logo MukliCrew" class="footer-logo" onerror="this.style.display='none'" />
+      <p><strong>MukliCrew</strong> – Sound • Light • Production | Jablonec nad Nisou &amp; okolí</p>
+      <p style="margin-top: 6px;">
+        <a href="tel:+420608416536">+420 608 416 536</a> •
+        <a href="mailto:Muklicrew.production@gmail.com">Muklicrew.production@gmail.com</a>
+      </p>
+      <p style="margin-top: 6px;">
+        <a href="https://www.instagram.com/muklicrew_sound_and_light/" target="_blank" rel="noopener">Instagram</a> •
+        <a href="https://www.facebook.com/MukliCREW.Sound.and.Light/" target="_blank" rel="noopener">Facebook</a>
+      </p>
+      <p style="margin-top: 6px;">© 2026 MukliCrew. Všechna práva vyhrazena.</p>
+    </div>
+  </footer>
+</body>
+</html>
